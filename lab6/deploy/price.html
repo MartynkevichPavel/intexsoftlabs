@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Типография вуза — прайс</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    .subtitle { color: #6b7280; margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; }
+    th, td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .note { background: #f9fafb; border-left: 4px solid #6366f1; padding: 0.75rem 1rem; }
+    footer { margin-top: 2rem; color: #9ca3af; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>Типография вуза — прайс-лист</h1>
+  <p class="subtitle">Учебный проект · вариант 21 · Lab 6 (CI/CD)</p>
+
+  <h2>Цена за страницу</h2>
+  <table>
+    <thead>
+      <tr><th>Режим печати</th><th>Односторонняя</th><th>Двусторонняя</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Чёрно-белая</td><td>3 руб.</td><td>2 руб.</td></tr>
+      <tr><td>Цветная</td><td>10 руб.</td><td>5 руб.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Скидка за объём</h2>
+  <table>
+    <thead>
+      <tr><th>Количество страниц</th><th>Скидка</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>от 100 до 499</td><td>5 %</td></tr>
+      <tr><td>от 500 до 999</td><td>10 %</td></tr>
+      <tr><td>от 1000</td><td>15 %</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    Минимальная стоимость заказа — 10 руб.<br>
+    Двусторонняя печать снижает цену за страницу, но не ниже 1 руб. (ч/б) и 5 руб. (цвет).
+  </p>
+
+  <footer>
+    Страница опубликована автоматически через GitHub Actions (workflow <code>CI/CD</code>).
+  </footer>
+</body>
+</html>

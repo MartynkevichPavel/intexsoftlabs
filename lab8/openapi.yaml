@@ -1,0 +1,103 @@
+openapi: 3.0.3
+info:
+  title: Pet Projects Platform API
+  version: 1.0.0
+  description: Каталог учебных пет-проектов студентов.
+paths:
+  /projects:
+    get:
+      summary: Список проектов
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      summary: Создать проект
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectIn"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+  /projects/search:
+    get:
+      summary: Поиск по названию
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+  /projects/{id}:
+    get:
+      summary: Проект по id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: {type: integer}
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+  /projects/by_tag/{tag}:
+    get:
+      summary: Проекты по тегу
+      parameters:
+        - in: path
+          name: tag
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+components:
+  schemas:
+    ProjectIn:
+      type: object
+      required: [title]
+      properties:
+        title: {type: string}
+        tags:
+          type: array
+          items: {type: string}
+    Project:
+      type: object
+      required: [id, title, tags]
+      properties:
+        id: {type: integer}
+        title: {type: string}
+        tags:
+          type: array
+          items: {type: string}
